@@ -1,1061 +1,736 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alerjen &amp; İçerik Bilgilendirme Rehberi</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Fraunces"', 'serif'],
-          },
-          colors: {
-            cream: {
-              50: '#FDFBF7',
-              100: '#F7F2E9',
-              200: '#EDE3D2',
-              300: '#DFCEB4',
-            },
-            espresso: {
-              700: '#4A3525',
-              800: '#352417',
-              900: '#23170E',
-            },
-            amberwarm: {
-              500: '#D97706',
-              600: '#B45309',
-              700: '#92400E',
-            }
-          }
-        }
-      }
-    }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIGHBORN COFFEE — 14 Alerjen & İçerik Rehberi</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --card: #FFFFFF;
+    --ink: #181615;
+    --muted: #6E6862;
+    --gold: #C4A462;
+    --gold-dark: #9E7E3D;
+    --gold-soft: #F6EFE0;
+    --border: #E8E1D5;
+    --danger-bg: #FDF1F0;
+    --danger-ink: #A6261E;
+    --danger-border: #F4C7C3;
+    --warn-bg: #FEF8EA;
+    --warn-ink: #8C5A00;
+    --warn-border: #F5DFA6;
+    --ok-bg: #EFF8F2;
+    --ok-ink: #1B6B3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 28px 16px 24px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .logo-wrap {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    background: #1C1917;
+  }
+  .logo-wrap svg, .logo-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  header h1 {
+    font-size: 1.35rem;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  header p {
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+  .header-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--gold); color: var(--ink); }
+  .btn-solid {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .btn-solid:hover { background: #d4b572; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 14px 48px;
+  }
+
+  .notice-bar {
+    background: var(--gold-soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #3F3933;
+    margin-bottom: 16px;
+  }
+
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(24,22,21,0.04);
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .search-input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+
+  .filter-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s ease;
+  }
+  .chip.excluded {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+    text-decoration: line-through;
+  }
+  .chip.trace-toggle.active {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-ink);
+    text-decoration: none;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(24,22,21,0.03);
+  }
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .tag-group { margin-top: 6px; }
+  .tag-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .tag-contains {
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+    border: 1px solid var(--danger-border);
+  }
+  .tag-trace {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border: 1px solid var(--warn-border);
+  }
+  .tag-none {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    font-size: 0.74rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .ref-section {
+    margin-top: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .ref-section h2 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .ref-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 6px 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    list-style: none;
+  }
+  .ref-list li strong { color: var(--ink); }
+
+  footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+
+  /* Admin / Editor Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 100;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; justify-content: center; align-items: flex-start; }
+  .modal {
+    background: var(--card);
+    width: 100%;
+    max-width: 820px;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 12px auto;
+    border: 2px solid var(--gold);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-head h2 { font-size: 1.05rem; }
+  .admin-tools {
+    background: var(--gold-soft);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+  }
+  .edit-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .edit-row input[type="text"] {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    width: 100%;
+  }
+  .edit-orig { font-size: 0.78rem; color: var(--muted); }
+  .modal-foot {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  @media (max-width: 600px) {
+    .edit-row { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-<body class="bg-cream-50 text-espresso-900 font-sans antialiased selection:bg-amber-200 selection:text-espresso-900">
+<body>
 
-  <!-- Üst Bilgi / Header -->
-  <header class="bg-espresso-900 text-cream-50 border-b border-espresso-700 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide mb-3">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            Türk Gıda Kodeksi 14 Alerjen Rehberi
-          </div>
-          <h1 id="storeTitleDisplay" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-cream-50">
-            Alerjen &amp; İçerik Bilgilendirme Rehberi
-          </h1>
-          <p id="storeSubtitleDisplay" class="text-cream-200 text-sm sm:text-base mt-1.5 max-w-2xl">
-            Sandviç, tost ve unlu mamullerimizin içerdiği ve çapraz bulaşma riski bulunan alerjenleri aşağıdan sorgulayabilirsiniz.
-          </p>
-        </div>
+<header>
+  <div class="logo-wrap" id="logoContainer">
+    <!-- HIGHBORN COFFEE Vektörel Dairesel Aslan Amblemi -->
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-label="HIGHBORN COFFEE Logo">
+      <defs>
+        <path id="topArc" d="M 48,150 A 102,102 0 1,1 252,150" />
+        <path id="bottomArc" d="M 54,162 A 98,98 0 0,0 246,162" />
+      </defs>
+      <!-- Dış zemin ve altın halkalar -->
+      <circle cx="150" cy="150" r="146" fill="#1C1917" />
+      <circle cx="150" cy="150" r="139" fill="none" stroke="#C4A462" stroke-width="4.5" />
+      <circle cx="150" cy="150" r="92" fill="none" stroke="#C4A462" stroke-width="3.5" />
 
-        <!-- Hızlı Özet ve Yönetim Butonu -->
-        <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
-          <div class="bg-espresso-800 border border-espresso-700 rounded-2xl px-4 py-2.5 text-left">
-            <div class="text-[11px] uppercase tracking-wider text-cream-300 font-semibold">Aktif Menü</div>
-            <div class="text-lg font-bold text-amber-400"><span id="visibleCountBadge">48</span> <span class="text-xs font-normal text-cream-200">Ürün</span></div>
-          </div>
-          <button id="openAdminBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-amber-600 hover:bg-amber-500 active:scale-[0.99] text-white font-semibold text-sm shadow-md transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
-            Dükkan İsimlerini Düzenle
-          </button>
-        </div>
-      </div>
+      <!-- Üst ve Alt Kavisli Yazılar -->
+      <text fill="#FFFFFF" font-family="Arial Black, Impact, sans-serif" font-size="25" font-weight="900" letter-spacing="4.5">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">HIGHBORN</textPath>
+      </text>
+      <text fill="#FFFFFF" font-family="Arial Black, Impact, sans-serif" font-size="23" font-weight="900" letter-spacing="5">
+        <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">COFFEE</textPath>
+      </text>
+
+      <!-- Sol Kahve Çekirdeği -->
+      <g transform="translate(33, 150) rotate(-18)">
+        <ellipse cx="0" cy="0" rx="8" ry="12" fill="#C4A462" />
+        <path d="M 0,-10 C -3,-3 3,3 0,10" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+      <!-- Sağ Kahve Çekirdeği -->
+      <g transform="translate(267, 150) rotate(18)">
+        <ellipse cx="0" cy="0" rx="8" ry="12" fill="#C4A462" />
+        <path d="M 0,-10 C -3,-3 3,3 0,10" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      <!-- Merkez Aslan İllüstrasyonu -->
+      <g transform="translate(150, 152)">
+        <!-- Yele Dış Hat -->
+        <path d="M 0,-68 L 11,-59 L 23,-65 L 28,-53 L 43,-55 L 43,-41 L 57,-38 L 51,-24 L 63,-15 L 53,-4 L 61,10 L 49,17 L 52,31 L 39,33 L 36,47 L 23,43 L 14,56 L 4,48 L 0,59 L -4,48 L -14,56 L -23,43 L -36,47 L -39,33 L -52,31 L -49,17 L -61,10 L -53,-4 L -63,-15 L -51,-24 L -57,-38 L -43,-41 L -43,-55 L -28,-53 L -23,-65 L -11,-59 Z" fill="#C4A462" />
+        <!-- Kulaklar -->
+        <path d="M -34,-34 C -40,-46 -26,-52 -19,-42 Z" fill="#1C1917" />
+        <path d="M 34,-34 C 40,-46 26,-52 19,-42 Z" fill="#1C1917" />
+        <!-- Yüz Gölgeleri ve Hatlar -->
+        <path d="M -27,-22 L -14,-28 L -9,-19 L -23,-14 Z" fill="#1C1917" />
+        <path d="M 27,-22 L 14,-28 L 9,-19 L 23,-14 Z" fill="#1C1917" />
+        <!-- Gözler -->
+        <ellipse cx="-17" cy="-19" rx="3.2" ry="2.2" fill="#C4A462" />
+        <ellipse cx="17" cy="-19" rx="3.2" ry="2.2" fill="#C4A462" />
+        <!-- Burun Köprüsü ve Burun -->
+        <path d="M -7,-16 L -5,4 L 5,4 L 7,-16" fill="none" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M -11,4 L 11,4 L 6,13 L 0,16 L -6,13 Z" fill="#1C1917" />
+        <!-- Ağız ve Çene -->
+        <path d="M 0,16 L 0,24 M -14,22 Q -7,28 0,24 Q 7,28 14,22" fill="none" stroke="#1C1917" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M -12,32 Q 0,39 12,32" fill="none" stroke="#1C1917" stroke-width="3" stroke-linecap="round" />
+        <!-- Yanak Yele Kesikleri -->
+        <path d="M -31,-8 L -24,8 L -33,14" fill="none" stroke="#1C1917" stroke-width="2.8" stroke-linejoin="round" />
+        <path d="M 31,-8 L 24,8 L 33,14" fill="none" stroke="#1C1917" stroke-width="2.8" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </div>
+  <h1>HIGHBORN COFFEE</h1>
+  <p>Türk Gıda Kodeksi 14 Alerjen & İçerik Bilgilendirme Rehberi</p>
+  <div class="header-actions">
+    <button class="btn" id="openAdminBtn">Menü İsimlerini Düzenle</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice-bar">
+    <strong>Önemli Bilgilendirme:</strong> İşletmemizde ürünler aynı tezgâh, bıçak ve ısıtma ekipmanları kullanılarak hazırlandığından eser miktarda <strong>çapraz bulaşma</strong> riski bulunabilir. Şiddetli alerjiniz varsa sipariş öncesinde personelimize bilgi veriniz.
+  </div>
+
+  <section class="controls">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="Sandviç, tost veya bagel adı ara (örn. Vegan, Kumru, Somon)...">
     </div>
-  </header>
-
-  <!-- Ana İçerik -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-
-    <!-- Arama ve Filtreleme Kontrol Paneli -->
-    <section class="bg-white border border-cream-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-5">
-      <!-- Üst Satır: Arama + Kategori Hapları -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        <!-- Arama Kutusu -->
-        <div class="lg:col-span-5 relative">
-          <label for="searchInput" class="sr-only">Ürün Ara</label>
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-espresso-700/60">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Sandviç, tost veya ekmek adı ara..."
-            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-espresso-900 placeholder-espresso-700/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"
-          />
-          <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-espresso-700/60 hover:text-espresso-900 cursor-pointer" title="Aramayı Temizle">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Kategori Seçici -->
-        <div class="lg:col-span-7 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="categoryFilters">
-          <!-- JS ile doldurulacak -->
-        </div>
-      </div>
-
-      <!-- Ayırıcı -->
-      <div class="border-t border-cream-200"></div>
-
-      <!-- Alerjen Hariç Tutma Bölümü -->
-      <div class="space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-espresso-900 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>
-              Alerjen Hariç Tut (Alerjiniz olan maddeleri seçin, içeren ürünler gizlensin)
-            </h2>
-          </div>
-
-          <!-- Eser Miktar Anahtarı + Sıfırla -->
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-900">
-              <input id="excludeTraceCheckbox" type="checkbox" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 border-amber-300" />
-              <span>"İçerebilir / Eser" olanları da gizle</span>
-            </label>
-            <button id="resetFiltersBtn" type="button" class="hidden text-xs font-bold text-red-700 hover:text-red-800 underline cursor-pointer">
-              Filtreleri Sıfırla
-            </button>
-          </div>
-        </div>
-
-        <!-- Alerjen Hapları -->
-        <div id="allergenFilterPills" class="flex flex-wrap gap-2">
-          <!-- JS ile doldurulacak -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Sonuç Bilgi Çubuğu -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-      <p class="text-sm font-semibold text-espresso-700">
-        Toplam <span id="resultCount" class="text-espresso-900 font-extrabold">48</span> ürün listeleniyor
-      </p>
-      <div class="flex items-center gap-4 text-xs font-semibold">
-        <span class="inline-flex items-center gap-1.5 text-red-800">
-          <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Doğrudan İçerir
-        </span>
-        <span class="inline-flex items-center gap-1.5 text-amber-800">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Eser / İçerebilir
-        </span>
-      </div>
+    <div class="filter-label">
+      <span>Tüketmediğiniz Alerjeni Seçin (İçerenleri Gizle)</span>
+      <button class="btn" id="resetFiltersBtn" style="padding:3px 10px; font-size:0.72rem; color:var(--ink); border-color:var(--border);">Filtreleri Sıfırla</button>
     </div>
-
-    <!-- Ürün Kartları Izgarası -->
-    <section id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-      <!-- JS ile doldurulacak -->
-    </section>
-
-    <!-- Sonuç Bulunamadı Durumu -->
-    <div id="emptyState" class="hidden bg-white border border-cream-200 rounded-3xl p-10 text-center space-y-3">
-      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      </div>
-      <h3 class="text-lg font-bold text-espresso-900">Seçtiğiniz kriterlere uygun ürün bulunamadı</h3>
-      <p class="text-sm text-espresso-700 max-w-md mx-auto">
-        Hariç tuttuğunuz alerjenlerden birini kaldırabilir veya arama teriminizi değiştirebilirsiniz.
-      </p>
-      <button id="emptyResetBtn" type="button" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-espresso-900 text-cream-50 text-sm font-semibold hover:bg-espresso-800 cursor-pointer">
-        Tüm Filtreleri Temizle
-      </button>
+    <div class="chips" id="allergenChips"></div>
+    <div style="margin-top:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span class="chip trace-toggle" id="strictTraceBtn">Eser Miktarda / Aynı Bant Riskini de Gizle</span>
     </div>
+  </section>
 
-  </main>
+  <div class="stats-row">
+    <span id="resultCount">55 ürün gösteriliyor</span>
+    <span id="activeFilterInfo">Tüm ürünler listeleniyor</span>
+  </div>
 
-  <!-- Altbilgi / Footer (Yasal Uyarılar) -->
-  <footer class="bg-cream-100 border-t border-cream-200 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-white border border-cream-200 rounded-2xl p-4">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Çapraz Bulaşma Bilgilendirmesi</h4>
-          <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed">
-            İşletmemizde ürünler aynı mutfak tezgâhı, kesim ekipmanları ve tost/ısıtma yüzeylerinde hazırlanabilmektedir. Bu nedenle tarifte yer almasa dahi eser miktarda çapraz bulaşma riski bulunabilir. Şiddetli alerjiniz varsa lütfen sipariş öncesi personelimize bilgi veriniz.
-          </p>
-        </div>
-        <div class="bg-white border border-cream-200 rounded-2xl p-4">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-espresso-900 mb-1">Erişilebilirlik &amp; Personel Desteği</h4>
-          <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed">
-            QR kodu okutamayan veya ürünlerimizin alerjen ve bileşen detayları hakkında sözlü/yazılı destek almak isteyen misafirlerimiz diledikleri zaman servis personelimizden detaylı bilgi alabilirler.
-          </p>
-        </div>
-      </div>
-      <div class="text-center text-xs text-espresso-700/70 pt-2">
-        Türk Gıda Kodeksi Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği kapsamında hazırlanmıştır.
-      </div>
-    </div>
+  <section class="grid" id="productGrid"></section>
+
+  <section class="ref-section">
+    <h2>Türk Gıda Kodeksi — 14 Temel Alerjen Grubu</h2>
+    <ul class="ref-list">
+      <li><strong>1. Gluten:</strong> Buğday, çavdar, arpa, yulaf</li>
+      <li><strong>2. Kabuklular:</strong> Karides, yengeç, ıstakoz</li>
+      <li><strong>3. Yumurta:</strong> Yumurta ve yumurta ürünleri</li>
+      <li><strong>4. Balık:</strong> Balık ve balık ürünleri (Somon vb.)</li>
+      <li><strong>5. Yer Fıstığı:</strong> Yer fıstığı ve ürünleri</li>
+      <li><strong>6. Soya:</strong> Soya fasulyesi ve soya proteini</li>
+      <li><strong>7. Süt Ürünleri:</strong> Süt, peynir, tereyağı, laktoz</li>
+      <li><strong>8. Sert Kabuklu Meyveler:</strong> Ceviz, kaju, fındık, badem</li>
+      <li><strong>9. Kereviz:</strong> Kereviz ve ürünleri</li>
+      <li><strong>10. Hardal:</strong> Hardal ve hardal sosları</li>
+      <li><strong>11. Susam:</strong> Susam tohumu ve tahin</li>
+      <li><strong>12. Sülfitler:</strong> Kükürt dioksit (kuru domates vb.)</li>
+      <li><strong>13. Acı Bakla:</strong> Lupin ve ürünleri</li>
+      <li><strong>14. Yumuşakçalar:</strong> Midye, kalamar, ahtapot</li>
+    </ul>
+  </section>
+
+  <footer>
+    HIGHBORN COFFEE &bull; QR Alerjen Bilgilendirme Sistemi &bull; Okutamayan misafirlerimiz personelimizden sözlü bilgi alabilir.
   </footer>
+</main>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 1: ÜRÜN DETAY & 14 ALERJEN TAM MATRİS PENCERESİ     -->
-  <!-- ========================================================= -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-espresso-900/70 backdrop-blur-xs">
-    <div class="bg-white border border-cream-200 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Üst -->
-      <div class="px-5 sm:px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-start justify-between gap-4">
-        <div>
-          <span id="modalCategoryBadge" class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-200/70 text-amber-900 text-xs font-bold mb-1">Kategori</span>
-          <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900">Ürün Adı</h3>
-          <p id="modalSupplierRef" class="text-xs text-espresso-700 mt-0.5">Etiket Referansı: ...</p>
-        </div>
-        <button id="closeDetailModalBtn" type="button" class="p-2 rounded-xl bg-white border border-cream-200 text-espresso-700 hover:text-espresso-900 hover:bg-cream-50 cursor-pointer" aria-label="Kapat">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+<!-- Yönetim / İsim Eşleştirme Modalı -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>HIGHBORN — Menü Adı ve Görünürlük Yönetimi</h2>
+      <button class="btn" id="closeAdminBtn" style="color:var(--ink); border-color:var(--border);">Kapat</button>
+    </div>
+    <div class="admin-tools">
+      <div>
+        <strong>Kendi Logo Görselini Yükle (İsteğe Bağlı):</strong><br>
+        <span style="color:var(--muted);">Bilgisayarındaki orijinal logo dosyasını seçersen doğrudan HTML içine gömülür.</span>
       </div>
-
-      <!-- Modal Gövde -->
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
-        <!-- Özet Kutuları -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-red-50 border border-red-200 p-3.5">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-red-800 mb-1.5">Doğrudan İçerir</div>
-            <div id="modalContainsList" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1.5">Eser / İçerebilir</div>
-            <div id="modalTraceList" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </div>
-
-        <!-- 14 Alerjen Tam Matris Tablosu -->
-        <div>
-          <h4 class="text-sm font-bold text-espresso-900 mb-2.5">Türk Gıda Kodeksi 14 Alerjen Tam Kontrol Listesi</h4>
-          <div class="border border-cream-200 rounded-2xl overflow-hidden">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-cream-100 border-b border-cream-200 text-espresso-800">
-                  <th class="py-2.5 px-3.5 font-bold">#</th>
-                  <th class="py-2.5 px-3.5 font-bold">Alerjen Grubu</th>
-                  <th class="py-2.5 px-3.5 font-bold text-right">Durum</th>
-                </tr>
-              </thead>
-              <tbody id="modalMatrixBody" class="divide-y divide-cream-200">
-                <!-- JS ile doldurulacak -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Modal Alt -->
-      <div class="px-5 sm:px-6 py-3.5 bg-cream-50 border-t border-cream-200 flex justify-end">
-        <button id="closeDetailModalFooterBtn" type="button" class="px-5 py-2.5 rounded-xl bg-espresso-900 text-cream-50 text-sm font-semibold hover:bg-espresso-800 cursor-pointer">
-          Kapat
-        </button>
-      </div>
+      <input type="file" id="logoFileInput" accept="image/*">
+    </div>
+    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+      Solda tedarikçi/reçete adı yer alır. Sağdaki kutuya <strong>dükkan menüsündeki adını</strong> yaz; satmadığın ürünlerin işaretini kaldır. Ardından alttaki <strong>Güncel index.html İndir</strong> butonuna basıp GitHub'a yükle.
+    </div>
+    <div id="editList"></div>
+    <div class="modal-foot">
+      <button class="btn" id="saveLocalBtn" style="color:var(--ink); border-color:var(--ink);">Tarayıcıda Önizle</button>
+      <button class="btn btn-solid" id="downloadHtmlBtn">Güncel index.html Dosyasını İndir</button>
     </div>
   </div>
+</div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 2: DÜKKAN SAHİBİ İSİM DÜZENLEME & DIŞA AKTARMA      -->
-  <!-- ========================================================= -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-espresso-900/75 backdrop-blur-xs">
-    <div class="bg-white border border-cream-200 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Yönetim Üst Bar -->
-      <div class="px-5 sm:px-6 py-4 bg-espresso-900 text-cream-50 flex items-start justify-between gap-4">
-        <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold mb-1">İşletme Yönetim Paneli</span>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold">Dükkan Menü İsimlerini Düzenle</h3>
-          <p class="text-xs text-cream-200 mt-0.5">
-            Sol tarafta tedarikçi etiket adını görürsünüz. Sağ tarafa kendi menü adınızı yazın; ardından <strong>"Güncel index.html İndir"</strong> butonuyla kalıcı dosyanızı alın.
-          </p>
-        </div>
-        <button id="closeAdminModalBtn" type="button" class="p-2 rounded-xl bg-espresso-800 text-cream-200 hover:text-white cursor-pointer" aria-label="Kapat">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+<script id="menu-data" type="application/json">
+[
+  {"id":1,"orig":"Mozzarella Peynirli Focaccia","name":"Mozzarella Peynirli Focaccia","visible":true,"contains":["Gluten","Süt Ürünleri","Sert Kabuklu Meyveler (Ceviz)","Yer Fıstığı","Sülfitler"],"traces":["Yumurta","Soya","Hardal","Susam","Balık"]},
+  {"id":2,"orig":"Ayçekirdekli Beyaz Peynirli Panini","name":"Ayçekirdekli Beyaz Peynirli Panini","visible":true,"contains":["Gluten","Süt Ürünleri","Sert Kabuklu Meyveler (Ceviz)","Yer Fıstığı","Sülfitler"],"traces":["Yumurta","Soya","Hardal","Susam","Balık"]},
+  {"id":3,"orig":"Haşhaşlı Dört Peynirli Bagel","name":"Haşhaşlı Dört Peynirli Bagel","visible":true,"contains":["Gluten","Süt Ürünleri","Sert Kabuklu Meyveler (Ceviz)","Yer Fıstığı","Sülfitler"],"traces":["Yumurta","Soya","Hardal","Susam","Balık"]},
+  {"id":4,"orig":"Ayvalık Special","name":"Ayvalık Special","visible":true,"contains":["Gluten","Süt Ürünleri","Soya"],"traces":["Yumurta","Hardal","Susam","Sülfitler","Yer Fıstığı","Sert Kabuklu Meyveler (Ceviz)","Balık"]},
+  {"id":5,"orig":"Gurme Kavurmalı Bazlama Tost","name":"Gurme Kavurmalı Bazlama Tost","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Yumurta","Soya","Hardal","Susam","Sert Kabuklu Meyveler (Ceviz)","Yer Fıstığı","Sülfitler","Balık"]},
+  {"id":6,"orig":"Gurme Bazlama Karışık Tost","name":"Gurme Bazlama Karışık Tost","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Yumurta","Soya","Hardal","Susam","Sert Kabuklu Meyveler (Ceviz)","Yer Fıstığı","Sülfitler","Balık"]},
+  {"id":7,"orig":"Kumru 160 Gr","name":"Kumru","visible":true,"contains":["Gluten","Susam","Soya","Yer Fıstığı","Süt Ürünleri"],"traces":["Yumurta","Sert Kabuklu Meyveler (Ceviz)","Hardal","Sülfitler","Balık"]},
+  {"id":8,"orig":"Karışık Gözleme","name":"Karışık Gözleme","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":9,"orig":"Kaşarlı Gözleme","name":"Kaşarlı Gözleme","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":10,"orig":"Peynirli Gözleme","name":"Peynirli Gözleme","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":11,"orig":"Patatesli Gözleme","name":"Patatesli Gözleme","visible":true,"contains":["Gluten"],"traces":[]},
+  {"id":12,"orig":"Tavuk Jülyen Dürme","name":"Tavuk Jülyen Dürme","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":13,"orig":"Ege Dürme","name":"Ege Dürme","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":14,"orig":"4 Peynirli Bun","name":"4 Peynirli Bun","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":15,"orig":"Pollo Panini Sandviç","name":"Pollo Panini Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Susam"]},
+  {"id":16,"orig":"Hindi Fümeli Sandviç","name":"Hindi Fümeli Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Susam"]},
+  {"id":17,"orig":"Mozzarella Jambonlu Sandviç","name":"Mozzarella Jambonlu Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Susam"]},
+  {"id":18,"orig":"Sebze Soteli Sandviç","name":"Sebze Soteli Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Susam"]},
+  {"id":19,"orig":"Gurme Ayvalık Tostu","name":"Gurme Ayvalık Tostu","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Susam"]},
+  {"id":20,"orig":"Otlu Peynirli Tost","name":"Otlu Peynirli Tost","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":["Susam"]},
+  {"id":21,"orig":"Deluxe Beef","name":"Deluxe Beef","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Hardal","Sülfitler"],"traces":[]},
+  {"id":22,"orig":"Deluxe İsli","name":"Deluxe İsli","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Susam","Hardal"],"traces":[]},
+  {"id":23,"orig":"Bagel Hindi Füme","name":"Bagel Hindi Füme","visible":true,"contains":["Gluten","Susam","Süt Ürünleri","Yumurta"],"traces":[]},
+  {"id":24,"orig":"Bagel Üç Peynir","name":"Bagel Üç Peynir","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":25,"orig":"Panini Dana Jambon Sandviç","name":"Panini Dana Jambon Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Hardal","Soya"],"traces":[]},
+  {"id":26,"orig":"Panini Suda Mozzarella Sandviç","name":"Panini Suda Mozzarella Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Sert Kabuklu Meyveler (Kaju)","Sülfitler"],"traces":[]},
+  {"id":27,"orig":"Panini Hindi Füme Sandviç","name":"Panini Hindi Füme Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta"],"traces":[]},
+  {"id":28,"orig":"Panini 5 Peynirli Sandviç","name":"Panini 5 Peynirli Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":29,"orig":"Panini Beyaz Peynirli Sandviç","name":"Panini Beyaz Peynirli Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Hardal","Sülfitler"],"traces":[]},
+  {"id":30,"orig":"Panini Tavuk Fileto Sandviç","name":"Panini Tavuk Fileto Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Susam","Sert Kabuklu Meyveler (Ceviz)"],"traces":[]},
+  {"id":31,"orig":"Panini Roastbeef Sandviç","name":"Panini Roastbeef Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Hardal"],"traces":[]},
+  {"id":32,"orig":"Bagel Dana Jambon","name":"Bagel Dana Jambon","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Hardal","Soya"],"traces":[]},
+  {"id":33,"orig":"Bagel Roastbeef","name":"Bagel Roastbeef","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":34,"orig":"Gurme Barbekü Sandviç","name":"Gurme Barbekü Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Soya","Sülfitler"],"traces":[]},
+  {"id":35,"orig":"Gurme Çıtır Sandviç","name":"Gurme Çıtır Sandviç","visible":true,"contains":["Gluten","Susam","Süt Ürünleri","Yumurta"],"traces":[]},
+  {"id":36,"orig":"Gurme Beef Sandviç","name":"Gurme Beef Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":37,"orig":"Gurme Fiesta Sandviç","name":"Gurme Fiesta Sandviç","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Sert Kabuklu Meyveler (Kaju)"],"traces":[]},
+  {"id":38,"orig":"Gurme Hamburger Füme Jambon","name":"Gurme Hamburger Füme Jambon","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Susam","Soya"],"traces":[]},
+  {"id":39,"orig":"Gurme Kruvasan Hindi Füme","name":"Gurme Kruvasan Hindi Füme","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta","Soya"],"traces":[]},
+  {"id":40,"orig":"Gurme Kruvasan Üç Peynirli","name":"Gurme Kruvasan Üç Peynirli","visible":true,"contains":["Gluten","Süt Ürünleri","Yumurta"],"traces":[]},
+  {"id":41,"orig":"Kare Tost Peynirli","name":"Kare Tost Peynirli","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":42,"orig":"Karışık Tost (Piliç)","name":"Karışık Tost (Piliç)","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":43,"orig":"Karışık Tost (Dana)","name":"Karışık Tost (Dana)","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":44,"orig":"Tost Klasik Ayvalık (Piliç)","name":"Tost Klasik Ayvalık (Piliç)","visible":true,"contains":["Gluten","Süt Ürünleri","Soya","Sert Kabuklu Meyveler (Ceviz)"],"traces":[]},
+  {"id":45,"orig":"Acukalı Bazlama (Piliç)","name":"Acukalı Bazlama (Piliç)","visible":true,"contains":["Gluten","Süt Ürünleri","Soya","Sert Kabuklu Meyveler (Ceviz)"],"traces":[]},
+  {"id":46,"orig":"Acukalı Bazlama (Dana)","name":"Acukalı Bazlama (Dana)","visible":true,"contains":["Gluten","Süt Ürünleri","Soya","Sert Kabuklu Meyveler (Ceviz)"],"traces":[]},
+  {"id":47,"orig":"Tost Kumru","name":"Tost Kumru","visible":true,"contains":["Gluten","Süt Ürünleri","Soya","Sert Kabuklu Meyveler (Ceviz)"],"traces":[]},
+  {"id":48,"orig":"Tost Üç Peynir","name":"Tost Üç Peynir","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":49,"orig":"Vegan 1 (Tam Buğday, Avokado Burger, Humus, Acuka, Marul)","name":"Vegan 1","visible":true,"contains":["Gluten"],"traces":["Susam","Sert Kabuklu Meyveler (Ceviz)","Soya"]},
+  {"id":50,"orig":"Vegan 2 (Tam Buğday, Nohut Köfte, Acuka, Marul)","name":"Vegan 2","visible":true,"contains":["Gluten"],"traces":["Susam","Sert Kabuklu Meyveler (Ceviz)","Soya"]},
+  {"id":51,"orig":"Avokado & Beyaz Peynir (Tam Buğday Ekmek)","name":"Avokado & Beyaz Peynir","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":52,"orig":"Kaşarlı Tost (Tam Buğday Ekmek)","name":"Kaşarlı Tost","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":53,"orig":"Karışık Tost (Tam Buğday, Kaşar, Dana Sucuk)","name":"Karışık Tost","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":54,"orig":"Kaburga Füme (Ekşi Mayalı Ekmek, Kaşar, Yeşillik)","name":"Kaburga Füme","visible":true,"contains":["Gluten","Süt Ürünleri"],"traces":[]},
+  {"id":55,"orig":"Somon & Avokado (Ekşi Mayalı Ekmek, Kaşar)","name":"Somon & Avokado","visible":true,"contains":["Gluten","Süt Ürünleri","Balık"],"traces":[]}
+]
+</script>
 
-      <!-- İşletme Başlığı Ayarları & Arama -->
-      <div class="p-4 sm:p-5 bg-cream-100 border-b border-cream-200 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="adminStoreTitleInput" class="block text-xs font-bold text-espresso-800 mb-1">Sayfa Başlığı (Dükkan Adınız)</label>
-            <input id="adminStoreTitleInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-sm font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="adminStoreSubtitleInput" class="block text-xs font-bold text-espresso-800 mb-1">Alt Açıklama Metni</label>
-            <input id="adminStoreSubtitleInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        </div>
+<script>
+  const ALLERGEN_GROUPS = [
+    { key: "Gluten", label: "Gluten" },
+    { key: "Süt Ürünleri", label: "Süt / Laktoz" },
+    { key: "Yumurta", label: "Yumurta" },
+    { key: "Balık", label: "Balık" },
+    { key: "Susam", label: "Susam" },
+    { key: "Hardal", label: "Hardal" },
+    { key: "Soya", label: "Soya" },
+    { key: "Yer Fıstığı", label: "Yer Fıstığı" },
+    { key: "Sert Kabuklu Meyveler", label: "Ceviz / Kaju (Kuruyemiş)" },
+    { key: "Sülfitler", label: "Sülfitler" },
+    { key: "Kereviz", label: "Kereviz" },
+    { key: "Kabuklular", label: "Kabuklular" },
+    { key: "Acı Bakla", label: "Acı Bakla" },
+    { key: "Yumuşakçalar", label: "Yumuşakçalar" }
+  ];
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-          <input id="adminSearchInput" type="text" placeholder="Listede ürün ara..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-xs font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <div class="flex items-center gap-2">
-            <button id="resetAllNamesBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold cursor-pointer">
-              Tüm Değişiklikleri Sıfırla
-            </button>
-          </div>
-        </div>
-      </div>
+  let products = JSON.parse(document.getElementById("menu-data").textContent);
+  let excludedAllergens = new Set();
+  let strictTraces = false;
 
-      <!-- 48 Ürün Düzenleme Listesi -->
-      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-2.5" id="adminProductList">
-        <!-- JS ile doldurulacak -->
-      </div>
+  const chipsEl = document.getElementById("allergenChips");
+  const gridEl = document.getElementById("productGrid");
+  const searchInput = document.getElementById("searchInput");
+  const resultCountEl = document.getElementById("resultCount");
+  const activeFilterInfoEl = document.getElementById("activeFilterInfo");
+  const strictTraceBtn = document.getElementById("strictTraceBtn");
 
-      <!-- Yönetim Alt Aksiyon Çubuğu -->
-      <div class="px-5 sm:px-6 py-4 bg-cream-100 border-t border-cream-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div id="adminToastMessage" class="text-xs font-semibold text-emerald-800">
-          Değişiklikler tarayıcınıza otomatik kaydedilir. Yayınlamak için sağdaki butonla dosyayı indirin.
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5 justify-end">
-          <button id="saveAdminPreviewBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-espresso-900 hover:bg-cream-50 text-xs sm:text-sm font-bold cursor-pointer">
-            Önizlemeyi Güncelle
-          </button>
-          <button id="exportHtmlBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Güncel index.html Dosyasını İndir
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- VERİ SETİ VE UYGULAMA MANTIĞI (TEK PARÇA JAVASCRIPT)       -->
-  <!-- ========================================================= -->
-  <script id="app-data-script">
-    // İşletme varsayılan ayarları (Dışa aktarımda güncellenir)
-    const DEFAULT_STORE_CONFIG = {
-      title: "Alerjen & İçerik Bilgilendirme Rehberi",
-      subtitle: "Sandviç, tost ve unlu mamullerimizin içerdiği ve çapraz bulaşma riski bulunan alerjenleri aşağıdan sorgulayabilirsiniz."
-    };
-
-    // Türk Gıda Kodeksi Resmi 14 Alerjen Grubu
-    const ALLERGEN_14_LIST = [
-      { id: "gluten", label: "Gluten", fullName: "Gluten içeren tahıllar (buğday, çavdar, arpa, yulaf vb.)" },
-      { id: "kabuklular", label: "Kabuklular", fullName: "Kabuklular ve ürünleri (karides, yengeç, ıstakoz vb.)" },
-      { id: "yumurta", label: "Yumurta", fullName: "Yumurta ve yumurta ürünleri" },
-      { id: "balik", label: "Balık", fullName: "Balık ve balık ürünleri" },
-      { id: "yer_fistigi", label: "Yer Fıstığı", fullName: "Yer fıstığı ve ürünleri" },
-      { id: "soya", label: "Soya", fullName: "Soya fasulyesi ve ürünleri" },
-      { id: "sut", label: "Süt & Laktoz", fullName: "Süt ve süt ürünleri (laktoz dâhil)" },
-      { id: "sert_kabuklu", label: "Sert Kabuklu Meyveler", fullName: "Sert kabuklu meyveler (ceviz, kaju, fındık, badem vb.)" },
-      { id: "kereviz", label: "Kereviz", fullName: "Kereviz ve ürünleri" },
-      { id: "hardal", label: "Hardal", fullName: "Hardal ve ürünleri" },
-      { id: "susam", label: "Susam", fullName: "Susam tohumu ve ürünleri" },
-      { id: "sulfit", label: "Sülfitler", fullName: "Kükürt dioksit ve sülfitler (>10 mg/kg)" },
-      { id: "aci_bakla", label: "Acı Bakla", fullName: "Acı bakla (lupin) ve ürünleri" },
-      { id: "yumusakcalar", label: "Yumuşakçalar", fullName: "Yumuşakçalar ve ürünleri" }
-    ];
-
-    // 48 Ürünlük Tam Veri Seti (Dışa aktarımda güncellenir)
-    const DEFAULT_PRODUCTS = [
-      { id: 1, tedarikciAdi: "Mozzarella Peynirli Focaccia", dukkanAdi: "", kategori: "Focaccia & Kruvasan", aktif: true, icerir: ["gluten", "sut", "sert_kabuklu", "yer_fistigi", "sulfit"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: ["yumurta", "soya", "hardal", "susam", "balik"], icerebilirDetay: {} },
-      { id: 2, tedarikciAdi: "Ayçekirdekli Beyaz Peynirli Panini", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "sert_kabuklu", "yer_fistigi", "sulfit"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: ["yumurta", "soya", "hardal", "susam", "balik"], icerebilirDetay: {} },
-      { id: 3, tedarikciAdi: "Haşhaşlı Dört Peynirli Bagel", dukkanAdi: "", kategori: "Bagel", aktif: true, icerir: ["gluten", "sut", "sert_kabuklu", "yer_fistigi", "sulfit"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: ["yumurta", "soya", "hardal", "susam", "balik"], icerebilirDetay: {} },
-      { id: 4, tedarikciAdi: "Ayvalık Special", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut", "soya"], icerirDetay: {}, icerebilir: ["yumurta", "hardal", "susam", "sulfit", "yer_fistigi", "sert_kabuklu", "balik"], icerebilirDetay: { sert_kabuklu: "Ceviz" } },
-      { id: 5, tedarikciAdi: "Gurme Kavurmalı Bazlama Tost", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["yumurta", "soya", "hardal", "susam", "sert_kabuklu", "yer_fistigi", "sulfit", "balik"], icerebilirDetay: { sert_kabuklu: "Ceviz" } },
-      { id: 6, tedarikciAdi: "Gurme Bazlama Karışık Tost", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["yumurta", "soya", "hardal", "susam", "sert_kabuklu", "yer_fistigi", "sulfit", "balik"], icerebilirDetay: { sert_kabuklu: "Ceviz" } },
-      { id: 7, tedarikciAdi: "Kumru 160 Gr", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "susam", "soya", "yer_fistigi", "sut"], icerirDetay: {}, icerebilir: ["yumurta", "sert_kabuklu", "hardal", "sulfit", "balik"], icerebilirDetay: { sert_kabuklu: "Ceviz" } },
-      { id: 8, tedarikciAdi: "Karışık Gözleme", dukkanAdi: "", kategori: "Gözleme & Dürme", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 9, tedarikciAdi: "Kaşarlı Gözleme", dukkanAdi: "", kategori: "Gözleme & Dürme", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 10, tedarikciAdi: "Peynirli Gözleme", dukkanAdi: "", kategori: "Gözleme & Dürme", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 11, tedarikciAdi: "Patatesli Gözleme", dukkanAdi: "", kategori: "Gözleme & Dürme", aktif: true, icerir: ["gluten"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 12, tedarikciAdi: "Tavuk Jülyen Dürme", dukkanAdi: "", kategori: "Gözleme & Dürme", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 13, tedarikciAdi: "Ege Dürme", dukkanAdi: "", kategori: "Gözleme & Dürme", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 14, tedarikciAdi: "4 Peynirli Bun", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 15, tedarikciAdi: "Pollo Panini Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["susam"], icerebilirDetay: {} },
-      { id: 16, tedarikciAdi: "Hindi Fümeli Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["susam"], icerebilirDetay: {} },
-      { id: 17, tedarikciAdi: "Mozarella Jambonlu Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["susam"], icerebilirDetay: {} },
-      { id: 18, tedarikciAdi: "Sebze Soteli Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["susam"], icerebilirDetay: {} },
-      { id: 19, tedarikciAdi: "Gurme Ayvalık Tostu", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["susam"], icerebilirDetay: {} },
-      { id: 20, tedarikciAdi: "Otlu Peynirli Tost", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: ["susam"], icerebilirDetay: {} },
-      { id: 21, tedarikciAdi: "Deluxe Beef", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut", "yumurta", "hardal", "sulfit"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 22, tedarikciAdi: "Deluxe İsli", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut", "yumurta", "susam", "hardal"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 23, tedarikciAdi: "Bagel Hindi Füme", dukkanAdi: "", kategori: "Bagel", aktif: true, icerir: ["gluten", "susam", "sut", "yumurta"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 24, tedarikciAdi: "Bagel Üç Peynir", dukkanAdi: "", kategori: "Bagel", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 25, tedarikciAdi: "Panini Dana Jambon Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "yumurta", "hardal", "soya"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 26, tedarikciAdi: "Panini Suda Mozzarella Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "yumurta", "sert_kabuklu", "sulfit"], icerirDetay: { sert_kabuklu: "Kaju" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 27, tedarikciAdi: "Panini Hindi Füme Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "yumurta"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 28, tedarikciAdi: "Panini 5 Peynirli Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 29, tedarikciAdi: "Panini Beyaz Peynirli Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "yumurta", "hardal", "sulfit"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 30, tedarikciAdi: "Panini Tavuk Fileto Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "yumurta", "susam", "sert_kabuklu"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 31, tedarikciAdi: "Panini Roastbeef Sandviç", dukkanAdi: "", kategori: "Panini", aktif: true, icerir: ["gluten", "sut", "yumurta", "hardal"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 32, tedarikciAdi: "Bagel Dana Jambon", dukkanAdi: "", kategori: "Bagel", aktif: true, icerir: ["gluten", "sut", "yumurta", "hardal", "soya"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 33, tedarikciAdi: "Bagel Roastbeef", dukkanAdi: "", kategori: "Bagel", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 34, tedarikciAdi: "Gurme Barbekü Sandviç", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut", "yumurta", "soya", "sulfit"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 35, tedarikciAdi: "Gurme Çıtır Sandviç", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "susam", "sut", "yumurta"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 36, tedarikciAdi: "Gurme Beef Sandviç", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 37, tedarikciAdi: "Gurme Fiesta Sandviç", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut", "yumurta", "sert_kabuklu"], icerirDetay: { sert_kabuklu: "Kaju" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 38, tedarikciAdi: "Gurme Hamburger Füme Jambon", dukkanAdi: "", kategori: "Gurme & Burger", aktif: true, icerir: ["gluten", "sut", "yumurta", "susam", "soya"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 39, tedarikciAdi: "Gurme Kruvasan Hindi Füme", dukkanAdi: "", kategori: "Focaccia & Kruvasan", aktif: true, icerir: ["gluten", "sut", "yumurta", "soya"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 40, tedarikciAdi: "Gurme Kruvasan Üç Peynirli", dukkanAdi: "", kategori: "Focaccia & Kruvasan", aktif: true, icerir: ["gluten", "sut", "yumurta"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 41, tedarikciAdi: "Kare Tost Peynirli", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 42, tedarikciAdi: "Karışık Tost (Piliç)", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 43, tedarikciAdi: "Karışık Tost (Dana)", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} },
-      { id: 44, tedarikciAdi: "Tost Klasik Ayvalık (Piliç)", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut", "soya", "sert_kabuklu"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 45, tedarikciAdi: "Acukalı Bazlama (Piliç)", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut", "soya", "sert_kabuklu"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 46, tedarikciAdi: "Acukalı Bazlama (Dana)", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut", "soya", "sert_kabuklu"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 47, tedarikciAdi: "Tost Kumru", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut", "soya", "sert_kabuklu"], icerirDetay: { sert_kabuklu: "Ceviz" }, icerebilir: [], icerebilirDetay: {} },
-      { id: 48, tedarikciAdi: "Tost Üç Peynir", dukkanAdi: "", kategori: "Tost & Bazlama", aktif: true, icerir: ["gluten", "sut"], icerirDetay: {}, icerebilir: [], icerebilirDetay: {} }
-    ];
-
-    const CATEGORIES = [
-      "Tümü",
-      "Panini",
-      "Bagel",
-      "Gurme & Burger",
-      "Tost & Bazlama",
-      "Gözleme & Dürme",
-      "Focaccia & Kruvasan"
-    ];
-
-    // Filtre panelinde gösterilecek aktif alerjenler
-    const FILTERABLE_ALLERGEN_IDS = [
-      "gluten",
-      "sut",
-      "yumurta",
-      "sert_kabuklu",
-      "yer_fistigi",
-      "soya",
-      "hardal",
-      "susam",
-      "sulfit",
-      "balik"
-    ];
-
-    const STORAGE_KEY_PRODUCTS = "alerjen_rehberi_products_v1";
-    const STORAGE_KEY_CONFIG = "alerjen_rehberi_config_v1";
-
-    // Uygulama Durumu (State)
-    let state = {
-      products: [],
-      storeConfig: { ...DEFAULT_STORE_CONFIG },
-      searchQuery: "",
-      selectedCategory: "Tümü",
-      excludedAllergens: new Set(),
-      excludeTrace: false
-    };
-
-    // Yardımcı Fonksiyon: Türkçe karakter uyumlu küçük harfe çevirme
-    function trLower(text) {
-      return (text || "").toLocaleLowerCase("tr-TR");
-    }
-
-    // Yardımcı Fonksiyon: Alerjen etiketini detayla birleştir
-    function getAllergenBadgeText(allergenId, detailMap) {
-      const found = ALLERGEN_14_LIST.find(a => a.id === allergenId);
-      const baseLabel = found ? found.label : allergenId;
-      if (detailMap && detailMap[allergenId]) {
-        return `${baseLabel} (${detailMap[allergenId]})`;
-      }
-      return baseLabel;
-    }
-
-    // Veriyi Yükle (Varsa localStorage'daki özelleştirmeleri uygula)
-    function loadAppData() {
-      let products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      let config = { ...DEFAULT_STORE_CONFIG };
-
-      try {
-        const savedProductsRaw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (savedProductsRaw) {
-          const savedMap = JSON.parse(savedProductsRaw);
-          products = products.map(p => {
-            if (savedMap[p.id]) {
-              return {
-                ...p,
-                dukkanAdi: savedMap[p.id].dukkanAdi ?? p.dukkanAdi,
-                aktif: savedMap[p.id].aktif !== undefined ? savedMap[p.id].aktif : p.aktif
-              };
-            }
-            return p;
-          });
+  function renderChips() {
+    chipsEl.innerHTML = "";
+    ALLERGEN_GROUPS.forEach(group => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (excludedAllergens.has(group.key) ? " excluded" : "");
+      btn.textContent = (excludedAllergens.has(group.key) ? "✕ " : "") + group.label;
+      btn.onclick = () => {
+        if (excludedAllergens.has(group.key)) {
+          excludedAllergens.delete(group.key);
+        } else {
+          excludedAllergens.add(group.key);
         }
-
-        const savedConfigRaw = localStorage.getItem(STORAGE_KEY_CONFIG);
-        if (savedConfigRaw) {
-          const parsedConfig = JSON.parse(savedConfigRaw);
-          config = {
-            title: parsedConfig.title || config.title,
-            subtitle: parsedConfig.subtitle || config.subtitle
-          };
-        }
-      } catch (err) {
-        console.error("Kayıtlı veriler okunurken hata oluştu:", err);
-      }
-
-      state.products = products;
-      state.storeConfig = config;
-    }
-
-    // Özelleştirmeleri localStorage'a kaydet
-    function saveCustomizationsToStorage() {
-      try {
-        const mapToSave = {};
-        state.products.forEach(p => {
-          mapToSave[p.id] = {
-            dukkanAdi: p.dukkanAdi,
-            aktif: p.aktif
-          };
-        });
-        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(mapToSave));
-        localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(state.storeConfig));
-      } catch (err) {
-        console.error("Kaydetme hatası:", err);
-      }
-    }
-
-    // Üst Başlık ve Sayaçları Güncelle
-    function renderHeaderInfo() {
-      document.getElementById("storeTitleDisplay").textContent = state.storeConfig.title;
-      document.getElementById("storeSubtitleDisplay").textContent = state.storeConfig.subtitle;
-      document.title = state.storeConfig.title;
-      const activeCount = state.products.filter(p => p.aktif).length;
-      document.getElementById("visibleCountBadge").textContent = activeCount;
-    }
-
-    // Kategori Filtre Haplarını Çiz
-    function renderCategoryFilters() {
-      const container = document.getElementById("categoryFilters");
-      container.innerHTML = "";
-
-      CATEGORIES.forEach(cat => {
-        const isSelected = state.selectedCategory === cat;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = cat;
-        btn.className = isSelected
-          ? "shrink-0 px-3.5 py-2 rounded-xl bg-espresso-900 text-cream-50 text-xs font-bold shadow-xs transition cursor-pointer"
-          : "shrink-0 px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-espresso-800 text-xs font-semibold transition cursor-pointer";
-        btn.addEventListener("click", () => {
-          state.selectedCategory = cat;
-          renderCategoryFilters();
-          renderProducts();
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    // Alerjen Hariç Tutma Haplarını Çiz
-    function renderAllergenFilterPills() {
-      const container = document.getElementById("allergenFilterPills");
-      container.innerHTML = "";
-
-      FILTERABLE_ALLERGEN_IDS.forEach(id => {
-        const item = ALLERGEN_14_LIST.find(a => a.id === id);
-        if (!item) return;
-        const isExcluded = state.excludedAllergens.has(id);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = isExcluded
-          ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold shadow-xs transition cursor-pointer"
-          : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-50 hover:bg-red-50 border border-cream-300 hover:border-red-300 text-espresso-800 text-xs font-semibold transition cursor-pointer";
-
-        btn.innerHTML = isExcluded
-          ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg><span>${item.label} Hariç</span>`
-          : `<span>${item.label}</span>`;
-
-        btn.addEventListener("click", () => {
-          if (state.excludedAllergens.has(id)) {
-            state.excludedAllergens.delete(id);
-          } else {
-            state.excludedAllergens.add(id);
-          }
-          renderAllergenFilterPills();
-          renderProducts();
-        });
-
-        container.appendChild(btn);
-      });
-    }
-
-    // Filtrelenmiş Ürünleri Getir
-    function getFilteredProducts() {
-      const q = trLower(state.searchQuery.trim());
-
-      return state.products.filter(product => {
-        // Sadece menüde aktif olan ürünler
-        if (!product.aktif) return false;
-
-        // Kategori filtresi
-        if (state.selectedCategory !== "Tümü" && product.kategori !== state.selectedCategory) {
-          return false;
-        }
-
-        // Arama filtresi (hem dükkan adı hem tedarikçi adı)
-        if (q) {
-          const matchShop = trLower(product.dukkanAdi).includes(q);
-          const matchSupplier = trLower(product.tedarikciAdi).includes(q);
-          if (!matchShop && !matchSupplier) return false;
-        }
-
-        // Alerjen hariç tutma filtresi
-        if (state.excludedAllergens.size > 0) {
-          for (const excludedId of state.excludedAllergens) {
-            if (product.icerir.includes(excludedId)) {
-              return false;
-            }
-            if (state.excludeTrace && product.icerebilir.includes(excludedId)) {
-              return false;
-            }
-          }
-        }
-
-        return true;
-      });
-    }
-
-    // Ürün Kartlarını Çiz
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const emptyState = document.getElementById("emptyState");
-      const resultCount = document.getElementById("resultCount");
-      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-
-      const filtered = getFilteredProducts();
-      resultCount.textContent = filtered.length;
-
-      // Sıfırla butonu görünürlüğü
-      const hasActiveFilters = state.searchQuery.trim() !== "" || state.selectedCategory !== "Tümü" || state.excludedAllergens.size > 0;
-      resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
-
-      grid.innerHTML = "";
-
-      if (filtered.length === 0) {
-        emptyState.classList.remove("hidden");
-        return;
-      } else {
-        emptyState.classList.add("hidden");
-      }
-
-      filtered.forEach(product => {
-        const hasCustomName = product.dukkanAdi && product.dukkanAdi.trim() !== "";
-        const displayName = hasCustomName ? product.dukkanAdi.trim() : product.tedarikciAdi;
-
-        const card = document.createElement("article");
-        card.className = "group bg-white border border-cream-200 hover:border-amber-400 rounded-3xl p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between cursor-pointer";
-        card.addEventListener("click", () => openProductDetailModal(product));
-
-        // İçerir rozetleri HTML
-        const containsHtml = product.icerir.length > 0
-          ? product.icerir.map(id => {
-              const text = getAllergenBadgeText(id, product.icerirDetay);
-              return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-900 text-xs font-bold">${text}</span>`;
-            }).join("")
-          : `<span class="text-xs text-espresso-700/60 italic">Belirtilmemiş</span>`;
-
-        // İçerebilir rozetleri HTML
-        const traceHtml = product.icerebilir.length > 0
-          ? `
-            <div class="pt-2.5 border-t border-cream-100">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">İçerebilir / Eser Miktar</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${product.icerebilir.map(id => {
-                  const text = getAllergenBadgeText(id, product.icerebilirDetay);
-                  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">${text}</span>`;
-                }).join("")}
-              </div>
-            </div>
-          `
-          : "";
-
-        card.innerHTML = `
-          <div class="space-y-3.5">
-            <!-- Üst Etiket ve Detay İkonu -->
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-cream-100 text-espresso-800 text-[11px] font-bold tracking-wide">
-                ${product.kategori}
-              </span>
-              <span class="text-xs font-semibold text-amber-700 group-hover:translate-x-0.5 transition inline-flex items-center gap-1">
-                14 Alerjen Matrisi
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-            </div>
-
-            <!-- Başlık -->
-            <div>
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso-900 group-hover:text-amber-800 transition leading-snug">
-                ${displayName}
-              </h3>
-              ${hasCustomName ? `<p class="text-[11px] font-medium text-espresso-700/70 mt-0.5">Etiket: ${product.tedarikciAdi}</p>` : ""}
-            </div>
-
-            <!-- Doğrudan İçerir -->
-            <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-red-800 mb-1.5">İçerir</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${containsHtml}
-              </div>
-            </div>
-
-            <!-- Eser Miktar -->
-            ${traceHtml}
-          </div>
-        `;
-
-        grid.appendChild(card);
-      });
-    }
-
-    // Ürün Detay Modalını Aç
-    function openProductDetailModal(product) {
-      const modal = document.getElementById("detailModal");
-      const hasCustomName = product.dukkanAdi && product.dukkanAdi.trim() !== "";
-      const displayName = hasCustomName ? product.dukkanAdi.trim() : product.tedarikciAdi;
-
-      document.getElementById("modalCategoryBadge").textContent = product.kategori;
-      document.getElementById("modalTitle").textContent = displayName;
-      document.getElementById("modalSupplierRef").textContent = hasCustomName
-        ? `Tedarikçi / Etiket Adı: ${product.tedarikciAdi}`
-        : `Etiket Kayıt No: #${product.id}`;
-
-      // Özet İçerir
-      const containsContainer = document.getElementById("modalContainsList");
-      containsContainer.innerHTML = product.icerir.length > 0
-        ? product.icerir.map(id => `<span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-900 text-xs font-bold">${getAllergenBadgeText(id, product.icerirDetay)}</span>`).join("")
-        : `<span class="text-xs text-red-800/70">Yok</span>`;
-
-      // Özet Eser
-      const traceContainer = document.getElementById("modalTraceList");
-      traceContainer.innerHTML = product.icerebilir.length > 0
-        ? product.icerebilir.map(id => `<span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-amber-900 text-xs font-semibold">${getAllergenBadgeText(id, product.icerebilirDetay)}</span>`).join("")
-        : `<span class="text-xs text-amber-900/70">Belirtilmemiş (Çapraz bulaşma riski hariç)</span>`;
-
-      // 14 Alerjen Tam Matrisi
-      const tbody = document.getElementById("modalMatrixBody");
-      tbody.innerHTML = "";
-
-      ALLERGEN_14_LIST.forEach((allergen, index) => {
-        const isContains = product.icerir.includes(allergen.id);
-        const isTrace = product.icerebilir.includes(allergen.id);
-
-        let statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">YOK</span>`;
-        let rowBg = "";
-
-        if (isContains) {
-          const detail = product.icerirDetay && product.icerirDetay[allergen.id] ? ` (${product.icerirDetay[allergen.id]})` : "";
-          statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold">İÇERİR${detail}</span>`;
-          rowBg = "bg-red-50/40";
-        } else if (isTrace) {
-          const detail = product.icerebilirDetay && product.icerebilirDetay[allergen.id] ? ` (${product.icerebilirDetay[allergen.id]})` : "";
-          statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold">ESER / İÇEREBİLİR${detail}</span>`;
-          rowBg = "bg-amber-50/40";
-        }
-
-        const tr = document.createElement("tr");
-        tr.className = rowBg;
-        tr.innerHTML = `
-          <td class="py-2.5 px-3.5 font-semibold text-espresso-700">${index + 1}</td>
-          <td class="py-2.5 px-3.5 font-medium text-espresso-900">${allergen.fullName}</td>
-          <td class="py-2.5 px-3.5 text-right whitespace-nowrap">${statusBadge}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeProductDetailModal() {
-      const modal = document.getElementById("detailModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    // =========================================================
-    // YÖNETİM PANELİ (İSİM DÜZENLEME & HTML DIŞA AKTARMA)
-    // =========================================================
-    function openAdminModal() {
-      document.getElementById("adminStoreTitleInput").value = state.storeConfig.title;
-      document.getElementById("adminStoreSubtitleInput").value = state.storeConfig.subtitle;
-      document.getElementById("adminSearchInput").value = "";
-      renderAdminProductList("");
-
-      const modal = document.getElementById("adminModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeAdminModal() {
-      const modal = document.getElementById("adminModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function renderAdminProductList(filterText) {
-      const container = document.getElementById("adminProductList");
-      const q = trLower((filterText || "").trim());
-      container.innerHTML = "";
-
-      const list = state.products.filter(p => {
-        if (!q) return true;
-        return trLower(p.tedarikciAdi).includes(q) || trLower(p.dukkanAdi).includes(q);
-      });
-
-      list.forEach(product => {
-        const row = document.createElement("div");
-        row.className = `p-3.5 rounded-2xl border transition grid grid-cols-1 md:grid-cols-12 gap-3 items-center ${product.aktif ? "bg-cream-50/70 border-cream-200" : "bg-gray-100 border-gray-200 opacity-65"}`;
-
-        row.innerHTML = `
-          <div class="md:col-span-5">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-espresso-900 text-cream-50 text-[11px] font-bold shrink-0">${product.id}</span>
-              <div>
-                <div class="text-xs font-bold text-espresso-900">${product.tedarikciAdi}</div>
-                <div class="text-[11px] text-espresso-700/70">${product.kategori}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="md:col-span-5">
-            <label class="sr-only">Dükkan Menü Adı</label>
-            <input
-              type="text"
-              data-product-id="${product.id}"
-              value="${(product.dukkanAdi || "").replace(/"/g, "&quot;")}"
-              placeholder="Dükkan menü adını yazın (Boşsa etiket adı görünür)"
-              class="admin-name-input w-full px-3 py-2 rounded-xl bg-white border border-cream-300 text-xs sm:text-sm font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
-          </div>
-
-          <div class="md:col-span-2 flex items-center justify-end">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-bold text-espresso-800">
-              <input
-                type="checkbox"
-                data-active-id="${product.id}"
-                class="admin-active-checkbox w-4 h-4 rounded text-amber-600 focus:ring-amber-500"
-                ${product.aktif ? "checked" : ""}
-              />
-              <span>Menüde Göster</span>
-            </label>
-          </div>
-        `;
-
-        container.appendChild(row);
-      });
-
-      // Input olaylarını bağla
-      container.querySelectorAll(".admin-name-input").forEach(input => {
-        input.addEventListener("input", (e) => {
-          const id = Number(e.target.getAttribute("data-product-id"));
-          const targetProduct = state.products.find(p => p.id === id);
-          if (targetProduct) {
-            targetProduct.dukkanAdi = e.target.value;
-            saveCustomizationsToStorage();
-            renderProducts();
-          }
-        });
-      });
-
-      container.querySelectorAll(".admin-active-checkbox").forEach(cb => {
-        cb.addEventListener("change", (e) => {
-          const id = Number(e.target.getAttribute("data-active-id"));
-          const targetProduct = state.products.find(p => p.id === id);
-          if (targetProduct) {
-            targetProduct.aktif = e.target.checked;
-            saveCustomizationsToStorage();
-            renderHeaderInfo();
-            renderProducts();
-            renderAdminProductList(document.getElementById("adminSearchInput").value);
-          }
-        });
-      });
-    }
-
-    // Güncel İsimlerin Gömülü Olduğu Tek Parça index.html Dosyasını İndir
-    function exportStandaloneHtml() {
-      // Önce üst başlık alanlarını senkronize et
-      state.storeConfig.title = document.getElementById("adminStoreTitleInput").value.trim() || DEFAULT_STORE_CONFIG.title;
-      state.storeConfig.subtitle = document.getElementById("adminStoreSubtitleInput").value.trim() || DEFAULT_STORE_CONFIG.subtitle;
-      saveCustomizationsToStorage();
-      renderHeaderInfo();
-      renderProducts();
-
-      // Mevcut sayfanın tam HTML kaynağını al ve içindeki DEFAULT_STORE_CONFIG ile DEFAULT_PRODUCTS bloklarını güncel verilerle değiştir
-      const docClone = document.documentElement.cloneNode(true);
-
-      // Açık modalları kapalı hale getir
-      const detailM = docClone.querySelector("#detailModal");
-      if (detailM) {
-        detailM.classList.add("hidden");
-        detailM.classList.remove("flex");
-      }
-      const adminM = docClone.querySelector("#adminModal");
-      if (adminM) {
-        adminM.classList.add("hidden");
-        adminM.classList.remove("flex");
-      }
-
-      // Başlık metinlerini statik HTML'e de yaz
-      const titleEl = docClone.querySelector("#storeTitleDisplay");
-      if (titleEl) titleEl.textContent = state.storeConfig.title;
-      const subEl = docClone.querySelector("#storeSubtitleDisplay");
-      if (subEl) subEl.textContent = state.storeConfig.subtitle;
-      const docTitleEl = docClone.querySelector("title");
-      if (docTitleEl) docTitleEl.textContent = state.storeConfig.title;
-
-      // Script içindeki veri sabitlerini güncel state ile değiştir
-      const scriptEl = docClone.querySelector("#app-data-script");
-      if (scriptEl) {
-        let scriptText = scriptEl.textContent;
-
-        const configRegex = /const DEFAULT_STORE_CONFIG = \{[\s\S]*?\};/;
-        const newConfigStr = `const DEFAULT_STORE_CONFIG = ${JSON.stringify(state.storeConfig, null, 6)};`;
-
-        const productsRegex = /const DEFAULT_PRODUCTS = \[[\s\S]*?\n    \];/;
-        const newProductsStr = `const DEFAULT_PRODUCTS = ${JSON.stringify(state.products, null, 6)};`;
-
-        scriptText = scriptText.replace(configRegex, newConfigStr);
-        scriptText = scriptText.replace(productsRegex, newProductsStr);
-        scriptEl.textContent = scriptText;
-      }
-
-      const finalHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
-      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      const toast = document.getElementById("adminToastMessage");
-      toast.textContent = "Güncel index.html dosyası indirildi! Bu dosyayı sitenize yükleyebilirsiniz.";
-    }
-
-    // =========================================================
-    // SAYFA BAŞLATMA VE OLAY DİNLEYİCİLERİ
-    // =========================================================
-    document.addEventListener("DOMContentLoaded", () => {
-      loadAppData();
-      renderHeaderInfo();
-      renderCategoryFilters();
-      renderAllergenFilterPills();
-      renderProducts();
-
-      // Arama kutusu olayları
-      const searchInput = document.getElementById("searchInput");
-      const clearSearchBtn = document.getElementById("clearSearchBtn");
-
-      searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle("hidden", state.searchQuery === "");
-        renderProducts();
-      });
-
-      clearSearchBtn.addEventListener("click", () => {
-        state.searchQuery = "";
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        renderProducts();
-      });
-
-      // Eser miktar checkbox
-      document.getElementById("excludeTraceCheckbox").addEventListener("change", (e) => {
-        state.excludeTrace = e.target.checked;
-        renderProducts();
-      });
-
-      // Filtreleri sıfırla butonları
-      const resetAllFilters = () => {
-        state.searchQuery = "";
-        state.selectedCategory = "Tümü";
-        state.excludedAllergens.clear();
-        state.excludeTrace = false;
-
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        document.getElementById("excludeTraceCheckbox").checked = false;
-
-        renderCategoryFilters();
-        renderAllergenFilterPills();
+        renderChips();
         renderProducts();
       };
-
-      document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
-      document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
-
-      // Detay modal kapatma olayları
-      document.getElementById("closeDetailModalBtn").addEventListener("click", closeProductDetailModal);
-      document.getElementById("closeDetailModalFooterBtn").addEventListener("click", closeProductDetailModal);
-      document.getElementById("detailModal").addEventListener("click", (e) => {
-        if (e.target.id === "detailModal") closeProductDetailModal();
-      });
-
-      // Yönetim paneli olayları
-      document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
-      document.getElementById("closeAdminModalBtn").addEventListener("click", closeAdminModal);
-      document.getElementById("adminModal").addEventListener("click", (e) => {
-        if (e.target.id === "adminModal") closeAdminModal();
-      });
-
-      document.getElementById("adminStoreTitleInput").addEventListener("input", (e) => {
-        state.storeConfig.title = e.target.value.trim() || DEFAULT_STORE_CONFIG.title;
-        saveCustomizationsToStorage();
-        renderHeaderInfo();
-      });
-
-      document.getElementById("adminStoreSubtitleInput").addEventListener("input", (e) => {
-        state.storeConfig.subtitle = e.target.value.trim() || DEFAULT_STORE_CONFIG.subtitle;
-        saveCustomizationsToStorage();
-        renderHeaderInfo();
-      });
-
-      document.getElementById("adminSearchInput").addEventListener("input", (e) => {
-        renderAdminProductList(e.target.value);
-      });
-
-      document.getElementById("saveAdminPreviewBtn").addEventListener("click", () => {
-        saveCustomizationsToStorage();
-        renderHeaderInfo();
-        renderProducts();
-        closeAdminModal();
-      });
-
-      document.getElementById("resetAllNamesBtn").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY_PRODUCTS);
-        localStorage.removeItem(STORAGE_KEY_CONFIG);
-        state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        state.storeConfig = { ...DEFAULT_STORE_CONFIG };
-        document.getElementById("adminStoreTitleInput").value = state.storeConfig.title;
-        document.getElementById("adminStoreSubtitleInput").value = state.storeConfig.subtitle;
-        renderHeaderInfo();
-        renderProducts();
-        renderAdminProductList(document.getElementById("adminSearchInput").value);
-      });
-
-      document.getElementById("exportHtmlBtn").addEventListener("click", exportStandaloneHtml);
-
-      // URL'de ?admin=1 varsa yönetim panelini doğrudan aç
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("admin") === "1") {
-        openAdminModal();
-      }
+      chipsEl.appendChild(btn);
     });
-  </script>
+  }
+
+  function matchesExcluded(list) {
+    for (const ex of excludedAllergens) {
+      if (list.some(item => item.toLowerCase().includes(ex.toLowerCase()))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function renderProducts() {
+    const q = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+    const visibleProducts = products.filter(p => {
+      if (!p.visible) return false;
+      if (q && !p.name.toLocaleLowerCase("tr-TR").includes(q) && !p.orig.toLocaleLowerCase("tr-TR").includes(q)) {
+        return false;
+      }
+      if (matchesExcluded(p.contains)) return false;
+      if (strictTraces && matchesExcluded(p.traces)) return false;
+      return true;
+    });
+
+    resultCountEl.textContent = `${visibleProducts.length} ürün gösteriliyor`;
+    activeFilterInfoEl.textContent = excludedAllergens.size > 0
+      ? `${excludedAllergens.size} alerjen filtrelendi`
+      : "Tüm menü aktif";
+
+    gridEl.innerHTML = visibleProducts.map(p => {
+      const containsHtml = p.contains.length
+        ? p.contains.map(c => `<span class="tag tag-contains">${c}</span>`).join("")
+        : `<span class="tag-none">Bilinen alerjen içermez</span>`;
+
+      const tracesHtml = p.traces.length
+        ? `<div class="tag-group">
+             <div class="tag-title">Aynı Bant / Eser Miktarda İçerebilir</div>
+             <div class="tags">${p.traces.map(t => `<span class="tag tag-trace">${t}</span>`).join("")}</div>
+           </div>`
+        : "";
+
+      const subLine = p.name.trim() !== p.orig.trim()
+        ? `<div class="card-sub">Reçete/Etiket: ${p.orig}</div>`
+        : "";
+
+      return `
+        <article class="card">
+          <div>
+            <h3 class="card-title">${p.name}</h3>
+            ${subLine}
+          </div>
+          <div>
+            <div class="tag-group">
+              <div class="tag-title">İçerir (Alerjen)</div>
+              <div class="tags">${containsHtml}</div>
+            </div>
+            ${tracesHtml}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  strictTraceBtn.onclick = () => {
+    strictTraces = !strictTraces;
+    strictTraceBtn.classList.toggle("active", strictTraces);
+    renderProducts();
+  };
+
+  searchInput.addEventListener("input", renderProducts);
+
+  document.getElementById("resetFiltersBtn").onclick = () => {
+    excludedAllergens.clear();
+    strictTraces = false;
+    strictTraceBtn.classList.remove("active");
+    searchInput.value = "";
+    renderChips();
+    renderProducts();
+  };
+
+  // Yönetim Paneli İşlemleri
+  const adminModal = document.getElementById("adminModal");
+  const editList = document.getElementById("editList");
+
+  document.getElementById("openAdminBtn").onclick = () => {
+    editList.innerHTML = products.map((p, idx) => `
+      <div class="edit-row">
+        <div class="edit-orig">#${p.id} &mdash; ${p.orig}</div>
+        <input type="text" data-idx="${idx}" class="name-input" value="${p.name.replace(/"/g, '&quot;')}">
+        <label style="font-size:0.8rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" data-idx="${idx}" class="vis-input" ${p.visible ? "checked" : ""}> Göster
+        </label>
+      </div>
+    `).join("");
+    adminModal.classList.add("open");
+  };
+
+  document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
+
+  function syncEdits() {
+    document.querySelectorAll(".name-input").forEach(inp => {
+      const idx = Number(inp.dataset.idx);
+      products[idx].name = inp.value.trim() || products[idx].orig;
+    });
+    document.querySelectorAll(".vis-input").forEach(chk => {
+      const idx = Number(chk.dataset.idx);
+      products[idx].visible = chk.checked;
+    });
+  }
+
+  document.getElementById("saveLocalBtn").onclick = () => {
+    syncEdits();
+    renderProducts();
+    adminModal.classList.remove("open");
+  };
+
+  document.getElementById("logoFileInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById("logoContainer").innerHTML = `<img src="${ev.target.result}" alt="HIGHBORN COFFEE Logo">`;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("downloadHtmlBtn").onclick = () => {
+    syncEdits();
+    renderProducts();
+    document.getElementById("menu-data").textContent = "\n" + JSON.stringify(products, null, 2) + "\n";
+    adminModal.classList.remove("open");
+    const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  renderChips();
+  renderProducts();
+</script>
 </body>
 </html>
